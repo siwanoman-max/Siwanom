@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIWAN | 4-in-1 Smart Bio-Composite Coating</title>
+  <meta name="description" content="SIWAN is an Omani ClimateTech & Smart Materials startup developing a VOC-free 4-in-1 bio-composite coating from upcycled plant waste and Omani Frankincense extract." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP + ScrollTrigger + Lenis Smooth Scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060D0B',
+            emeraldDeep: '#0B1915',
+            emeraldCard: '#10241E',
+            sageGlow: '#2DD4BF',
+            frankincense: '#E5B869',
+            frankincenseLight: '#F6D99F',
+          },
+          fontFamily: {
+            en: ['"Plus Jakarta Sans"', 'sans-serif'],
+            ar: ['"Cairo"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #060D0B;
+      --accent-gold: #E5B869;
+      --accent-teal: #2DD4BF;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: #F3F6F5;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .hero-aurora {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(45, 212, 191, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(229, 184, 105, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.10), transparent 50%);
+      filter: blur(24px);
+      animation: auroraFloat 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraFloat {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-25px) scale(1.05); }
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(16, 36, 30, 0.72), rgba(8, 18, 15, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.35s ease, transform 0.35s ease;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(229, 184, 105, 0.13),
+        transparent 40%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(229, 184, 105, 0.35);
+    }
+
+    .text-gradient-gold {
+      background: linear-gradient(120deg, #F6D99F 0%, #E5B869 45%, #2DD4BF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shimmerText 6s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .btn-glow {
+      background: linear-gradient(135deg, #E5B869 0%, #C89643 100%);
+      color: #060D0B;
+      box-shadow: 0 0 28px rgba(229, 184, 105, 0.28);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 42px rgba(229, 184, 105, 0.5);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060D0B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1B3B31;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E5B869;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-frankincense selection:text-obsidian">
+
+  <!-- Interactive Particle Canvas -->
+  <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-55"></canvas>
+
+  <!-- Floating Navigation -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4">
+    <nav class="max-w-6xl mx-auto glass-card rounded-2xl px-5 py-3 flex items-center justify-between shadow-2xl">
+      <!-- Brand with Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-white/5 border border-frankincense/30 p-1.5 flex items-center justify-center overflow-hidden shrink-0">
+          <img src="logo.png" alt="SIWAN Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span class="hidden w-full h-full items-center justify-center font-extrabold text-frankincense text-lg">S</span>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-wide text-white block leading-none">SIWAN</span>
+          <span class="text-[11px] text-emerald-300/80 tracking-widest uppercase" data-i18n="nav_sub">ClimateTech</span>
+        </div>
+      </a>
+
+      <!-- Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#problem" class="hover:text-frankincense transition" data-i18n="nav_problem">Challenge</a>
+        <a href="#coating" class="hover:text-frankincense transition" data-i18n="nav_coating">4-in-1 Coating</a>
+        <a href="#roadmap" class="hover:text-frankincense transition" data-i18n="nav_roadmap">Smart Sensing</a>
+        <a href="#contact" class="hover:text-frankincense transition" data-i18n="nav_contact">Partner</a>
+      </div>
+
+      <!-- Language Toggle + CTA -->
+      <div class="flex items-center gap-3">
+        <button id="lang-toggle" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-bold text-frankincense transition flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          <span id="lang-label">عربي</span>
+        </button>
+        <a href="#contact" class="hidden sm:inline-flex btn-glow px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide" data-i18n="nav_cta">
+          Request B2B Pilot
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-20 px-6 overflow-hidden">
+    <div class="hero-aurora absolute inset-0 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto w-full relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Content -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="hero-reveal inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-sageGlow animate-ping"></span>
+          <span data-i18n="hero_badge">Omani ClimateTech & Smart Materials • MVP Ready</span>
+        </div>
+
+        <h1 class="hero-reveal text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.15] tracking-tight text-white">
+          <span data-i18n="hero_title_1">Next-Generation</span>
+          <span class="text-gradient-gold block mt-1" data-i18n="hero_title_2">4-in-1 Bio-Composite Smart Coating</span>
+        </h1>
+
+        <p class="hero-reveal text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl" data-i18n="hero_desc">
+          Engineered from upcycled plant waste and Omani Frankincense extract, SIWAN delivers a VOC-free protective shield—uniting thermal insulation, self-healing, anti-rust, and anti-mold performance in one sustainable layer, built for future climate-sensing dosage optimization.
+        </p>
+
+        <div class="hero-reveal flex flex-wrap items-center gap-4 pt-2">
+          <a href="#coating" class="btn-glow px-7 py-3.5 rounded-2xl font-bold text-sm inline-flex items-center gap-2">
+            <span data-i18n="hero_btn_primary">Explore 4-in-1 Technology</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#contact" class="px-6 py-3.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm inline-flex items-center gap-2 transition">
+            <i data-lucide="handshake" class="w-4 h-4 text-sageGlow"></i>
+            <span data-i18n="hero_btn_secondary">Partner With Us</span>
+          </a>
+        </div>
+
+        <!-- Key Metrics Strip -->
+        <div class="hero-reveal grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-frankincense">0%</div>
+            <div class="text-xs text-gray-400 mt-0.5" data-i18n="stat_voc">VOC Emissions (VOC-Free)</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-sageGlow">4-in-1</div>
+            <div class="text-xs text-gray-400 mt-0.5" data-i18n="stat_layers">Unified Smart Protection</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white">MVP</div>
+            <div class="text-xs text-gray-400 mt-0.5" data-i18n="stat_lab">Functional Prototype</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual: Product Showcase Card with Coating Image + 4 Pillars -->
+      <div class="lg:col-span-5 hero-reveal">
+        <div class="glass-card rounded-3xl p-6 border border-frankincense/25 shadow-2xl relative">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-frankincense font-bold" data-i18n="card_tag">Core Formulation</span>
+              <h3 class="text-xl font-bold text-white mt-0.5" data-i18n="card_title">SIWAN Bio-Matrix</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-sageGlow/15 text-sageGlow text-xs font-bold border border-sageGlow/30">
+              MVP Ready
+            </span>
+          </div>
+
+          <!-- Coating / MVP Image -->
+          <div class="rounded-2xl overflow-hidden border border-white/10 mb-4 bg-obsidian/70 h-44 relative">
+            <img src="siwan-coating.jpg" alt="SIWAN 4-in-1 Bio-Composite Coating" class="w-full h-full object-cover transition duration-700 hover:scale-105" onerror="this.parentElement.style.display='none';" />
+          </div>
+
+          <!-- Layered Visual Stack -->
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/15 to-transparent border border-amber-400/25 flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-frankincense shrink-0">
+                <i data-lucide="sun" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-white" data-i18n="layer1_t">Thermal Insulation Barrier</h4>
+                <p class="text-[11px] text-gray-400" data-i18n="layer1_d">Reduces heat transfer & cooling energy loads</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-teal-500/15 to-transparent border border-teal-400/25 flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-teal-500/20 flex items-center justify-center text-sageGlow shrink-0">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-white" data-i18n="layer2_t">Autonomous Self-Healing</h4>
+                <p class="text-[11px] text-gray-400" data-i18n="layer2_d">Seals micro-cracks to extend structural life</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/15 to-transparent border border-emerald-400/25 flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-300 shrink-0">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-white" data-i18n="layer3_t">Anti-Rust & Anti-Corrosion</h4>
+                <p class="text-[11px] text-gray-400" data-i18n="layer3_d">Protects industrial & structural metals</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-cyan-500/15 to-transparent border border-cyan-400/25 flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-300 shrink-0">
+                <i data-lucide="droplets" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-white" data-i18n="layer4_t">Bio-Active Anti-Mold</h4>
+                <p class="text-[11px] text-gray-400" data-i18n="layer4_d">Omani Frankincense bio-actives block fungal growth</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
+            <span data-i18n="card_footer_l">Upcycled Plant Waste + Frankincense</span>
+            <span class="text-frankincense font-semibold" data-i18n="card_footer_r">100% Omani R&D</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM & CIRCULAR ORIGIN SECTION -->
+  <section id="problem" class="py-24 px-6 relative z-10">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal-section max-w-3xl mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-frankincense" data-i18n="prob_tag">Why SIWAN Exists</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="prob_title">
+          Solving Harsh-Climate Surface Degradation & Coating Fragmentation
+        </h2>
+        <p class="text-gray-400 mt-4 leading-relaxed" data-i18n="prob_desc">
+          Buildings and industrial assets across hot, humid regions face relentless thermal stress, metal corrosion, and mold—while conventional multi-layer synthetic coatings emit harmful VOCs and leave valuable plant waste untapped.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal-card glass-card rounded-3xl p-7">
+          <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-400/25 flex items-center justify-center text-red-300 mb-5">
+            <i data-lucide="flame" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2" data-i18n="p1_t">Extreme Cooling Loads</h3>
+          <p class="text-sm text-gray-400 leading-relaxed" data-i18n="p1_d">
+            Uninsulated walls absorb intense solar radiation, driving up building electricity consumption and accelerating surface cracking.
+          </p>
+        </div>
+
+        <div class="reveal-card glass-card rounded-3xl p-7">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/25 flex items-center justify-center text-frankincense mb-5">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2" data-i18n="p2_t">Multi-Coat Inefficiency</h3>
+          <p class="text-sm text-gray-400 leading-relaxed" data-i18n="p2_d">
+            Contractors must apply separate primers, anti-rust coats, thermal paints, and anti-fungal layers—multiplying labor, cost, and VOC emissions.
+          </p>
+        </div>
+
+        <div class="reveal-card glass-card rounded-3xl p-7">
+          <div class="w-12 h-12 rounded-2xl bg-teal-500/15 border border-teal-400/25 flex items-center justify-center text-sageGlow mb-5">
+            <i data-lucide="recycle" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2" data-i18n="p3_t">Circular Bio-Valorization</h3>
+          <p class="text-sm text-gray-400 leading-relaxed" data-i18n="p3_d">
+            SIWAN converts agricultural plant waste and Omani Frankincense extract into an industrial-grade, zero-VOC bio-composite coating.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE PRODUCT: 4-IN-1 BIO-COMPOSITE COATING -->
+  <section id="coating" class="py-24 px-6 relative z-10 bg-emeraldDeep/40 border-y border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal-section flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sageGlow" data-i18n="coat_tag">Phase 1 • Commercial-Ready Product</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="coat_title">
+            Four Protective Powers in One Bio-Composite Layer
+          </h2>
+        </div>
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-frankincense/15 border border-frankincense/30 text-frankincense text-xs font-bold">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span data-i18n="coat_badge">Ready for B2B Pilot Deployment</span>
+        </span>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal-card glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-extrabold text-frankincense mb-3">01</div>
+            <div class="w-12 h-12 rounded-2xl bg-frankincense/15 flex items-center justify-center text-frankincense mb-4">
+              <i data-lucide="thermometer-sun" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="f1_t">Thermal Insulation</h3>
+            <p class="text-sm text-gray-400 leading-relaxed" data-i18n="f1_d">
+              Bio-composite matrix reflects and resists heat conduction across exterior walls and roofs, lowering indoor cooling demand.
+            </p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-white/10 text-xs text-frankincense font-semibold" data-i18n="f1_tag">Energy Efficiency</div>
+        </div>
+
+        <div class="reveal-card glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-extrabold text-sageGlow mb-3">02</div>
+            <div class="w-12 h-12 rounded-2xl bg-sageGlow/15 flex items-center justify-center text-sageGlow mb-4">
+              <i data-lucide="wand-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="f2_t">Self-Healing Matrix</h3>
+            <p class="text-sm text-gray-400 leading-relaxed" data-i18n="f2_d">
+              Dynamic polymeric bonds bridge micro-cracks caused by thermal expansion, preventing moisture penetration and peeling.
+            </p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-white/10 text-xs text-sageGlow font-semibold" data-i18n="f2_tag">Extended Lifespan</div>
+        </div>
+
+        <div class="reveal-card glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-extrabold text-emerald-300 mb-3">03</div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-400/15 flex items-center justify-center text-emerald-300 mb-4">
+              <i data-lucide="shield" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="f3_t">Anti-Rust & Corrosion</h3>
+            <p class="text-sm text-gray-400 leading-relaxed" data-i18n="f3_d">
+              Forms a dense protective barrier on steel, pipelines, and industrial metal structures exposed to humidity and salinity.
+            </p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-white/10 text-xs text-emerald-300 font-semibold" data-i18n="f3_tag">Asset Protection</div>
+        </div>
+
+        <div class="reveal-card glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-extrabold text-cyan-300 mb-3">04</div>
+            <div class="w-12 h-12 rounded-2xl bg-cyan-400/15 flex items-center justify-center text-cyan-300 mb-4">
+              <i data-lucide="sprout" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="f4_t">Natural Anti-Mold</h3>
+            <p class="text-sm text-gray-400 leading-relaxed" data-i18n="f4_d">
+              Infused with isolated Omani Frankincense bioactive compounds to inhibit mold and fungal growth without toxic biocides.
+            </p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-white/10 text-xs text-cyan-300 font-semibold" data-i18n="f4_tag">VOC-Free Bio-Shield</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SMART ROADMAP: PRODUCT FIRST -> CLIMATE-SENSING DOSAGE NEXT -->
+  <section id="roadmap" class="py-24 px-6 relative z-10">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal-section max-w-3xl mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-frankincense" data-i18n="road_tag">Technology Roadmap</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="road_title">
+          From Bio-Composite Coating to Climate-Sensing Optimization
+        </h2>
+        <p class="text-gray-400 mt-3 leading-relaxed" data-i18n="road_desc">
+          Our disciplined execution prioritizes commercial deployment of the 4-in-1 bio-composite coating today, followed by integrating smart climate-sensing dosage calibration in our next development phase.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <div class="reveal-card glass-card rounded-3xl p-8 border-l-4 border-l-sageGlow">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-sageGlow/20 text-sageGlow text-xs font-extrabold" data-i18n="ph1_badge">PHASE 1 • ACTIVE NOW</span>
+            <i data-lucide="package-check" class="w-6 h-6 text-sageGlow"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-3" data-i18n="ph1_t">4-in-1 Bio-Composite Coating Deployment</h3>
+          <p class="text-sm text-gray-300 leading-relaxed mb-5" data-i18n="ph1_d">
+            Focusing on scaling our VOC-free coating formulation for walls and metals and executing B2B pilot projects with construction and industrial partners.
+          </p>
+          <ul class="space-y-2 text-xs text-gray-300">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sageGlow"></i> <span data-i18n="ph1_l1">Functional MVP & bio-composite formulation</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sageGlow"></i> <span data-i18n="ph1_l2">Upcycled plant waste & Omani Frankincense integration</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sageGlow"></i> <span data-i18n="ph1_l3">B2B field pilots & commercial readiness</span></li>
+          </ul>
+        </div>
+
+        <div class="reveal-card glass-card rounded-3xl p-8 border-l-4 border-l-frankincense">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-frankincense/20 text-frankincense text-xs font-extrabold" data-i18n="ph2_badge">PHASE 2 • NEXT EVOLUTION</span>
+            <i data-lucide="cpu" class="w-6 h-6 text-frankincense"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-3" data-i18n="ph2_t">Climate-Sensing Dosage Optimization</h3>
+          <p class="text-sm text-gray-300 leading-relaxed mb-5" data-i18n="ph2_d">
+            Integrating environmental sensors and data-driven dosage calibration to tailor coating ratios and application parameters to local temperature, UV, and humidity conditions.
+          </p>
+          <ul class="space-y-2 text-xs text-gray-300">
+            <li class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-frankincense"></i> <span data-i18n="ph2_l1">Real-time temperature & humidity sensing inputs</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-frankincense"></i> <span data-i18n="ph2_l2">Site-specific formulation dosage calibration</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-frankincense"></i> <span data-i18n="ph2_l3">Smart performance optimization for harsh climates</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B PARTNERSHIP & CONTACT SECTION -->
+  <section id="contact" class="py-24 px-6 relative z-10">
+    <div class="max-w-5xl mx-auto">
+      <div class="reveal-card glass-card rounded-[2rem] p-8 sm:p-12 border border-frankincense/30 text-center relative overflow-hidden">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-frankincense/15 text-frankincense text-xs font-bold uppercase tracking-widest mb-4" data-i18n="cta_tag">
+          Collaborate With SIWAN
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white max-w-2xl mx-auto leading-tight" data-i18n="cta_title">
+          Ready to Pilot Sustainable Smart Coatings on Your Assets?
+        </h2>
+        <p class="text-gray-300 max-w-xl mx-auto mt-4 text-sm sm:text-base leading-relaxed" data-i18n="cta_desc">
+          We partner with construction contractors, real estate developers, industrial facilities, and climate-tech partners across Oman and the GCC.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
+          <a href="mailto:siwanoman@gmail.com?subject=SIWAN%20B2B%20Pilot%20%2F%20Partnership%20Inquiry" class="btn-glow px-7 py-4 rounded-2xl font-extrabold text-sm inline-flex items-center gap-2">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span data-i18n="cta_btn1">Contact SIWAN Team</span>
+          </a>
+          <a href="https://www.instagram.com/Siwan1.om/" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold text-sm inline-flex items-center gap-2 transition">
+            <i data-lucide="instagram" class="w-4 h-4 text-frankincense"></i>
+            <span>@Siwan1.om</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-10 px-6 border-t border-white/10 relative z-10 text-center sm:text-start">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <div class="flex items-center gap-3">
+        <img src="logo.png" alt="SIWAN" class="w-6 h-6 object-contain rounded" onerror="this.style.display='none';" />
+        <span class="font-extrabold text-white text-sm">SIWAN</span>
+        <span>•</span>
+        <span data-i18n="footer_tag">Omani ClimateTech & Smart Materials Startup</span>
+      </div>
+      <div data-i18n="footer_copy">© 2026 SIWAN. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    lucide.createIcons();
+
+    const translations = {
+      en: {
+        nav_sub: "ClimateTech",
+        nav_problem: "Challenge",
+        nav_coating: "4-in-1 Coating",
+        nav_roadmap: "Smart Sensing",
+        nav_contact: "Partner",
+        nav_cta: "Request B2B Pilot",
+        hero_badge: "Omani ClimateTech & Smart Materials • MVP Ready",
+        hero_title_1: "Next-Generation",
+        hero_title_2: "4-in-1 Bio-Composite Smart Coating",
+        hero_desc: "Engineered from upcycled plant waste and Omani Frankincense extract, SIWAN delivers a VOC-free protective shield—uniting thermal insulation, self-healing, anti-rust, and anti-mold performance in one sustainable layer, built for future climate-sensing dosage optimization.",
+        hero_btn_primary: "Explore 4-in-1 Technology",
+        hero_btn_secondary: "Partner With Us",
+        stat_voc: "VOC Emissions (VOC-Free)",
+        stat_layers: "Unified Smart Protection",
+        stat_lab: "Functional Prototype",
+        card_tag: "Core Formulation",
+        card_title: "SIWAN Bio-Matrix",
+        layer1_t: "Thermal Insulation Barrier",
+        layer1_d: "Reduces heat transfer & cooling energy loads",
+        layer2_t: "Autonomous Self-Healing",
+        layer2_d: "Seals micro-cracks to extend structural life",
+        layer3_t: "Anti-Rust & Anti-Corrosion",
+        layer3_d: "Protects industrial & structural metals",
+        layer4_t: "Bio-Active Anti-Mold",
+        layer4_d: "Omani Frankincense bio-actives block fungal growth",
+        card_footer_l: "Upcycled Plant Waste + Frankincense",
+        card_footer_r: "100% Omani R&D",
+        prob_tag: "Why SIWAN Exists",
+        prob_title: "Solving Harsh-Climate Surface Degradation & Coating Fragmentation",
+        prob_desc: "Buildings and industrial assets across hot, humid regions face relentless thermal stress, metal corrosion, and mold—while conventional multi-layer synthetic coatings emit harmful VOCs and leave valuable plant waste untapped.",
+        p1_t: "Extreme Cooling Loads",
+        p1_d: "Uninsulated walls absorb intense solar radiation, driving up building electricity consumption and accelerating surface cracking.",
+        p2_t: "Multi-Coat Inefficiency",
+        p2_d: "Contractors must apply separate primers, anti-rust coats, thermal paints, and anti-fungal layers—multiplying labor, cost, and VOC emissions.",
+        p3_t: "Circular Bio-Valorization",
+        p3_d: "SIWAN converts agricultural plant waste and Omani Frankincense extract into an industrial-grade, zero-VOC bio-composite coating.",
+        coat_tag: "Phase 1 • Commercial-Ready Product",
+        coat_title: "Four Protective Powers in One Bio-Composite Layer",
+        coat_badge: "Ready for B2B Pilot Deployment",
+        f1_t: "Thermal Insulation",
+        f1_d: "Bio-composite matrix reflects and resists heat conduction across exterior walls and roofs, lowering indoor cooling demand.",
+        f1_tag: "Energy Efficiency",
+        f2_t: "Self-Healing Matrix",
+        f2_d: "Dynamic polymeric bonds bridge micro-cracks caused by thermal expansion, preventing moisture penetration and peeling.",
+        f2_tag: "Extended Lifespan",
+        f3_t: "Anti-Rust & Corrosion",
+        f3_d: "Forms a dense protective barrier on steel, pipelines, and industrial metal structures exposed to humidity and salinity.",
+        f3_tag: "Asset Protection",
+        f4_t: "Natural Anti-Mold",
+        f4_d: "Infused with isolated Omani Frankincense bioactive compounds to inhibit mold and fungal growth without toxic biocides.",
+        f4_tag: "VOC-Free Bio-Shield",
+        road_tag: "Technology Roadmap",
+        road_title: "From Bio-Composite Coating to Climate-Sensing Optimization",
+        road_desc: "Our disciplined execution prioritizes commercial deployment of the 4-in-1 bio-composite coating today, followed by integrating smart climate-sensing dosage calibration in our next development phase.",
+        ph1_badge: "PHASE 1 • ACTIVE NOW",
+        ph1_t: "4-in-1 Bio-Composite Coating Deployment",
+        ph1_d: "Focusing on scaling our VOC-free coating formulation for walls and metals and executing B2B pilot projects with construction and industrial partners.",
+        ph1_l1: "Functional MVP & bio-composite formulation",
+        ph1_l2: "Upcycled plant waste & Omani Frankincense integration",
+        ph1_l3: "B2B field pilots & commercial readiness",
+        ph2_badge: "PHASE 2 • NEXT EVOLUTION",
+        ph2_t: "Climate-Sensing Dosage Optimization",
+        ph2_d: "Integrating environmental sensors and data-driven dosage calibration to tailor coating ratios and application parameters to local temperature, UV, and humidity conditions.",
+        ph2_l1: "Real-time temperature & humidity sensing inputs",
+        ph2_l2: "Site-specific formulation dosage calibration",
+        ph2_l3: "Smart performance optimization for harsh climates",
+        cta_tag: "Collaborate With SIWAN",
+        cta_title: "Ready to Pilot Sustainable Smart Coatings on Your Assets?",
+        cta_desc: "We partner with construction contractors, real estate developers, industrial facilities, and climate-tech partners across Oman and the GCC.",
+        cta_btn1: "Contact SIWAN Team",
+        footer_tag: "Omani ClimateTech & Smart Materials Startup",
+        footer_copy: "© 2026 SIWAN. All rights reserved."
+      },
+      ar: {
+        nav_sub: "تكنولوجيا المناخ",
+        nav_problem: "التحدي",
+        nav_coating: "الطلاء 4 في 1",
+        nav_roadmap: "الاستشعار الذكي",
+        nav_contact: "تواصل معنا",
+        nav_cta: "اطلب تجربة B2B",
+        hero_badge: "شركة عُمانية في التكنولوجيا المناخية والمواد الذكية • نموذج أولي جاهز",
+        hero_title_1: "الجيل القادم من",
+        hero_title_2: "الطلاء الحيوي الذكي 4 في 1",
+        hero_desc: "طلاء حيوي مركّب خالٍ تماماً من المركبات العضوية المتطايرة (VOC-free)، مُصنّع من مخلفات نباتية معاد تدويرها ومستخلص اللبان العُماني؛ يجمع العزل الحراري، الإصلاح الذاتي، مقاومة الصدأ، ومقاومة العفن في طبقة واحدة مستدامة، ومصمم للتكامل المستقبلي مع تحسين الجرعات بالاستشعار المناخي.",
+        hero_btn_primary: "استكشف تقنية 4 في 1",
+        hero_btn_secondary: "تعاون معنا",
+        stat_voc: "انبعاثات ضارة (VOC-Free)",
+        stat_layers: "حماية ذكية متكاملة",
+        stat_lab: "نموذج أولي وظيفي",
+        card_tag: "التركيبة الأساسية",
+        card_title: "مصفوفة صوان الحيوية",
+        layer1_t: "حاجز العزل الحراري",
+        layer1_d: "يقلل انتقال الحرارة ويخفض أحمال التبريد واستهلاك الطاقة",
+        layer2_t: "الإصلاح الذاتي التلقائي",
+        layer2_d: "يعالج التشققات الدقيقة لإطالة العمر الافتراضي للأسطح",
+        layer3_t: "مقاومة الصدأ والتآكل",
+        layer3_d: "يحمي الهياكل المعدنية والمنشآت الصناعية من الرطوبة",
+        layer4_t: "مقاومة العفن الحيوية",
+        layer4_d: "مركبات اللبان العُماني تمنع نمو الفطريات والعفن طبيعياً",
+        card_footer_l: "مخلفات نباتية معاد تدويرها + اللبان العُماني",
+        card_footer_r: "ابتكار وتطوير عُماني 100%",
+        prob_tag: "لماذا صوان؟",
+        prob_title: "معالجة تدهور الأسطح في المناخ الحار وتعدد طبقات الطلاء التقليدية",
+        prob_desc: "تعاني المباني والمنشآت الصناعية في البيئات الحارة والرطبة من الإجهاد الحراري وتآكل المعادن ونمو العفن، بينما تعتمد الحلول التقليدية على طبقات متعددة تطلق مركبات عضوية متطايرة ضارة وتهدر المخلفات النباتية.",
+        p1_t: "ارتفاع أحمال التبريد",
+        p1_d: "تمتص الجدران غير المعزولة الإشعاع الشمسي المكثف، مما يرفع استهلاك الكهرباء ويسرّع تشقق الأسطح.",
+        p2_t: "تشتت الطلاءات التقليدية",
+        p2_d: "تتطلب الطرق التقليدية طبقات منفصلة للأساس ومقاومة الصدأ والعزل الحراري والعفن، مما يضاعف التكلفة والانبعاثات.",
+        p3_t: "الاقتصاد الدائري الحيوي",
+        p3_d: "تحوّل صوان المخلفات النباتية ومستخلص اللبان العُماني إلى طلاء حيوي صناعي عالي القيمة وخالٍ من المركبات الضارة.",
+        coat_tag: "المرحلة الأولى • المنتج الجاهز للتطبيق التجاري",
+        coat_title: "أربع قوى حماية متكاملة في طبقة حيوية واحدة",
+        coat_badge: "جاهز للتجارب الميدانية B2B",
+        f1_t: "العزل الحراري",
+        f1_d: "مصفوفة حيوية تقاوم انتقال الحرارة عبر الجدران والأسقف الخارجية، مما يقلل الحاجة للتبريد المستمر.",
+        f1_tag: "كفاءة الطاقة",
+        f2_t: "الإصلاح الذاتي",
+        f2_d: "روابط بوليمرية حيوية تعالج التشققات الدقيقة الناتجة عن التمدد الحراري وتمنع تسرب الرطوبة والتقشر.",
+        f2_tag: "عمر تشغيلي أطول",
+        f3_t: "مقاومة الصدأ والتآكل",
+        f3_d: "يشكّل حاجز حماية كثيفاً على الفولاذ والأنابيب والهياكل المعدنية المعرضة للرطوبة والملوحة.",
+        f3_tag: "حماية الأصول",
+        f4_t: "مقاومة العفن الطبيعية",
+        f4_d: "مدعّم بمركبات نشطة معزولة من اللبان العُماني لمنع نمو العفن والفطريات دون مبيدات كيميائية سامة.",
+        f4_tag: "درع حيوي خالٍ من VOCs",
+        road_tag: "خارطة الطريق التقنية",
+        road_title: "من الطلاء الحيوي العازل إلى تحسين الجرعات بالاستشعار المناخي",
+        road_desc: "نركز في مرحلتنا الحالية على جاهزية وإطلاق الطلاء الحيوي 4 في 1 تجارياً، تليها مرحلة التطوير القادمة لدمج منظومة الاستشعار المناخي وضبط الجرعات الذكية.",
+        ph1_badge: "المرحلة 1 • التركيز الحالي",
+        ph1_t: "إطلاق وتوسيع الطلاء الحيوي 4 في 1",
+        ph1_d: "تركيز كامل على جاهزية المنتج الخالي من VOCs للجدران والمعادن وتنفيذ تجارب B2B مع شركاء البناء والصناعة.",
+        ph1_l1: "نموذج أولي وظيفي وتركيبة حيوية متكاملة",
+        ph1_l2: "دمج المخلفات النباتية المعاد تدويرها واللبان العُماني",
+        ph1_l3: "تجارب ميدانية B2B والجاهزية التجارية",
+        ph2_badge: "المرحلة 2 • التطوير القادم",
+        ph2_t: "تحسين الجرعات بالاستشعار المناخي",
+        ph2_d: "دمج حساسات مناخية ونظام معايرة ذكي لضبط نسب التركيبة وخصائص التطبيق وفق درجات الحرارة والرطوبة والأشعة فوق البنفسجية لكل موقع.",
+        ph2_l1: "قراءات فورية لدرجة الحرارة والرطوبة المحيطة",
+        ph2_l2: "تخصيص نسب الجرعات حسب البيئة المناخية للموقع",
+        ph2_l3: "تحسين ذكي للأداء في الظروف المناخية القاسية",
+        cta_tag: "تعاون مع صوان",
+        cta_title: "هل أنتم مستعدون لتجربة الطلاء الحيوي الذكي في مشاريعكم؟",
+        cta_desc: "نتعاون مع شركات المقاولات، المطورين العقاريين، المنشآت الصناعية، وشركاء التكنولوجيا المناخية في سلطنة عُمان والخليج.",
+        cta_btn1: "تواصل مع فريق صوان",
+        footer_tag: "شركة عُمانية ناشئة في التكنولوجيا المناخية والمواد الذكية",
+        footer_copy: "© 2026 صوان (SIWAN). جميع الحقوق محفوظة."
+      }
+    };
+
+    let currentLang = 'en';
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      const html = document.documentElement;
+      html.setAttribute('lang', currentLang);
+      html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+      document.getElementById('lang-label').textContent = currentLang === 'en' ? 'عربي' : 'EN';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+    }
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    gsap.registerPlugin(ScrollTrigger);
+    lenis.on('scroll', ScrollTrigger.update);
+
+    gsap.from(".hero-reveal", {
+      y: 32,
+      opacity: 0,
+      duration: 0.95,
+      stagger: 0.12,
+      ease: "power3.out"
+    });
+
+    gsap.utils.toArray(".reveal-section").forEach(section => {
+      gsap.from(section, {
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+        },
+        y: 28,
+        opacity: 0,
+        duration: 0.85,
+        ease: "power3.out"
+      });
+    });
+
+    gsap.utils.toArray(".reveal-card").forEach((card, i) => {
+      gsap.from(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: "top 88%",
+        },
+        y: 30,
+        opacity: 0,
+        duration: 0.75,
+        delay: (i % 4) * 0.08,
+        ease: "power2.out"
+      });
+    });
+
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.6;
+        this.speedX = (Math.random() - 0.5) * 0.35;
+        this.speedY = (Math.random() - 0.5) * 0.35;
+        this.color = Math.random() > 0.5 ? 'rgba(229, 184, 105, 0.45)' : 'rgba(45, 212, 191, 0.4)';
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(65, Math.floor(window.innerWidth / 22));
+      for (let i = 0; i < count; i++) particles.push(new Particle());
+    }
+    initParticles();
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.strokeStyle = `rgba(45, 212, 191, ${0.09 * (1 - dist / 120)})`;
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>
